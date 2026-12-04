@@ -1,4 +1,130 @@
 {
+  "2026-12-04": {
+    "date": "2026-12-04",
+    "created_at": "2026-12-04 12:46:32",
+    "thomas": {
+      "name": "Thomas",
+      "screenshot": "Images/compiled_1796356316747_thomas.png",
+      "thumbnail": "Thumbnails/thumb_compiled_1796356316747_thomas.jpg",
+      "times": [
+        {
+          "raw": "0:10s",
+          "seconds": 10
+        },
+        {
+          "raw": "0:33s",
+          "seconds": 33
+        },
+        {
+          "raw": "0:46s",
+          "seconds": 46
+        },
+        {
+          "raw": "1:05m",
+          "seconds": 65
+        },
+        {
+          "raw": "0:38s",
+          "seconds": 38
+        },
+        {
+          "raw": "1:11m",
+          "seconds": 71
+        },
+        {
+          "raw": "0:39s",
+          "seconds": 39
+        }
+      ]
+    },
+    "dani": {
+      "name": "Dani",
+      "screenshot": "Images/compiled_1796341240799_dani.png",
+      "thumbnail": "Thumbnails/thumb_compiled_1796341240799_dani.jpg",
+      "times": [
+        {
+          "raw": "0:07s",
+          "seconds": 7
+        },
+        {
+          "raw": "0:21s",
+          "seconds": 21
+        },
+        {
+          "raw": "0:41s",
+          "seconds": 41
+        },
+        {
+          "raw": "0:58s",
+          "seconds": 58
+        },
+        {
+          "raw": "0:59s",
+          "seconds": 59
+        },
+        {
+          "raw": "1:08min",
+          "seconds": 68
+        },
+        {
+          "raw": "0:36s",
+          "seconds": 36
+        }
+      ]
+    },
+    "rows": [
+      {
+        "category": "Zip",
+        "thomas_raw": "0:10s",
+        "dani_raw": "0:07s",
+        "diff": "Dani won by 3s",
+        "winner": "dani"
+      },
+      {
+        "category": "Gems",
+        "thomas_raw": "0:33s",
+        "dani_raw": "0:21s",
+        "diff": "Dani won by 12s",
+        "winner": "dani"
+      },
+      {
+        "category": "Lotus",
+        "thomas_raw": "0:46s",
+        "dani_raw": "0:41s",
+        "diff": "Dani won by 5s",
+        "winner": "dani"
+      },
+      {
+        "category": "Panda",
+        "thomas_raw": "1:05m",
+        "dani_raw": "0:58s",
+        "diff": "Dani won by 7s",
+        "winner": "dani"
+      },
+      {
+        "category": "Libra",
+        "thomas_raw": "0:38s",
+        "dani_raw": "0:59s",
+        "diff": "Thomas won by 21s",
+        "winner": "thomas"
+      },
+      {
+        "category": "Sums",
+        "thomas_raw": "1:11m",
+        "dani_raw": "1:08min",
+        "diff": "Dani won by 3s",
+        "winner": "dani"
+      },
+      {
+        "category": "Hashi",
+        "thomas_raw": "0:39s",
+        "dani_raw": "0:36s",
+        "diff": "Dani won by 3s",
+        "winner": "dani"
+      }
+    ],
+    "summary": "Thomas 1 - 6 Dani"
+  },
   "2026-12-03": {
     "date": "2026-12-03",
     "created_at": "2026-12-03 12:46:39",
