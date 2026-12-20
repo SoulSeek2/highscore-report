@@ -43,12 +43,12 @@
       "thumbnail": "Thumbnails/thumb_compiled_1797722100825_dani.jpg",
       "times": [
         {
-          "raw": "N/A",
-          "seconds": null
-        },
-        {
           "raw": "0:10s",
           "seconds": 10
+        },
+        {
+          "raw": "0:14s",
+          "seconds": 14
         },
         {
           "raw": "0:45s",
@@ -76,15 +76,15 @@
       {
         "category": "Zip",
         "thomas_raw": "0:08s",
-        "dani_raw": "N/A",
-        "diff": "N/A",
-        "winner": "none"
+        "dani_raw": "0:10s",
+        "diff": "Thomas won by 2s",
+        "winner": "thomas"
       },
       {
         "category": "Gems",
         "thomas_raw": "0:34s",
-        "dani_raw": "0:10s",
-        "diff": "Dani won by 24s",
+        "dani_raw": "0:14s",
+        "diff": "Dani won by 20s",
         "winner": "dani"
       },
       {
@@ -123,7 +123,7 @@
         "winner": "thomas"
       }
     ],
-    "summary": "Thomas 4 - 2 Dani"
+    "summary": "Thomas 5 - 2 Dani"
   },
   "2026-12-19": {
     "date": "2026-12-19",
