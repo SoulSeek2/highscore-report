@@ -26326,6 +26326,7 @@
       const tableBody = document.getElementById('tableBody');
       const thomasImg = document.getElementById('thomasImg');
       const daniImg = document.getElementById('daniImg');
+      const missingImage = 'Thumbnails/thumb_missing.jpg';
 
       if (!selectedDate || !database[selectedDate]) {
         dateBadge.textContent = "No data selected";
@@ -26351,11 +26352,20 @@
         `;
       }).join('');
 
-      thomasImg.src = getRelativeUrl(entry.thomas.thumbnail);
-      daniImg.src = getRelativeUrl(entry.dani.thumbnail);
+      const thomasPlayer = entry.thomas || {};
+      const daniPlayer = entry.dani || {};
 
-      thomasImg.onclick = () => { window.open(getRelativeUrl(entry.thomas.screenshot), '_blank'); };
-      daniImg.onclick = () => { window.open(getRelativeUrl(entry.dani.screenshot), '_blank'); };
+      thomasImg.src = getRelativeUrl(thomasPlayer.thumbnail || missingImage);
+      daniImg.src = getRelativeUrl(daniPlayer.thumbnail || missingImage);
+      thomasImg.title = thomasPlayer.screenshot ? 'Click to view full screenshot' : 'No Thomas screenshot available';
+      daniImg.title = daniPlayer.screenshot ? 'Click to view full screenshot' : 'No Dani screenshot available';
+
+      thomasImg.onclick = thomasPlayer.screenshot
+        ? () => { window.open(getRelativeUrl(thomasPlayer.screenshot), '_blank'); }
+        : null;
+      daniImg.onclick = daniPlayer.screenshot
+        ? () => { window.open(getRelativeUrl(daniPlayer.screenshot), '_blank'); }
+        : null;
     }
 
     // CALENDAR ARCHIVE LOGIC
@@ -26539,6 +26549,8 @@
           });
 
           span.textContent = `(${formattedTime})`;
+        } else {
+          span.textContent = '';
         }
       }
 
