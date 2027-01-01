@@ -81,6 +81,12 @@
 
     /* CALENDAR ARCHIVE */
     .cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .cal-selectors { display: flex; align-items: center; gap: 6px; }
+    .cal-select {
+      background: #0d1117; border: 1px solid #30363d; color: #58a6ff;
+      border-radius: 6px; padding: 5px 7px; font-size: 13px; font-weight: 600;
+    }
+    .cal-select:focus { outline: none; border-color: #58a6ff; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
     .cal-day-name { font-size: 11px; color: #8b949e; font-weight: 600; padding-bottom: 4px; }
     .cal-cell {
@@ -165,7 +171,10 @@
       </div>
       <div class="cal-nav">
         <button id="prevMonth" class="btn">‹</button>
-        <strong id="calMonthLabel" style="color:#58a6ff; font-size:14px;"></strong>
+        <div class="cal-selectors">
+          <select id="calMonthSelect" class="cal-select" aria-label="Archive month"></select>
+          <select id="calYearSelect" class="cal-select" aria-label="Archive year"></select>
+        </div>
         <button id="nextMonth" class="btn">›</button>
       </div>
       <div class="cal-grid" id="calGrid"></div>
@@ -200,6 +209,132 @@
 
   <script>
     let database = {
+  "2027-01-01": {
+    "date": "2027-01-01",
+    "created_at": "2027-01-01 04:59:50",
+    "thomas": {
+      "name": "Thomas",
+      "screenshot": "Images/compiled_1798771965173_thomas.png",
+      "thumbnail": "Thumbnails/thumb_compiled_1798771965173_thomas.jpg",
+      "times": [
+        {
+          "raw": "0:14s",
+          "seconds": 14
+        },
+        {
+          "raw": "0:18s",
+          "seconds": 18
+        },
+        {
+          "raw": "0:32s",
+          "seconds": 32
+        },
+        {
+          "raw": "0:38s",
+          "seconds": 38
+        },
+        {
+          "raw": "0:29s",
+          "seconds": 29
+        },
+        {
+          "raw": "1:07m",
+          "seconds": 67
+        },
+        {
+          "raw": "0:36s",
+          "seconds": 36
+        }
+      ]
+    },
+    "dani": {
+      "name": "Dani",
+      "screenshot": "Images/compiled_1798764986433_dani.png",
+      "thumbnail": "Thumbnails/thumb_compiled_1798764986433_dani.jpg",
+      "times": [
+        {
+          "raw": "0:10s",
+          "seconds": 10
+        },
+        {
+          "raw": "0:24s",
+          "seconds": 24
+        },
+        {
+          "raw": "0:30s",
+          "seconds": 30
+        },
+        {
+          "raw": "0:52s",
+          "seconds": 52
+        },
+        {
+          "raw": "1:06min",
+          "seconds": 66
+        },
+        {
+          "raw": "1:36min",
+          "seconds": 96
+        },
+        {
+          "raw": "0:24s",
+          "seconds": 24
+        }
+      ]
+    },
+    "rows": [
+      {
+        "category": "Zip",
+        "thomas_raw": "0:14s",
+        "dani_raw": "0:10s",
+        "diff": "Dani won by 4s",
+        "winner": "dani"
+      },
+      {
+        "category": "Gems",
+        "thomas_raw": "0:18s",
+        "dani_raw": "0:24s",
+        "diff": "Thomas won by 6s",
+        "winner": "thomas"
+      },
+      {
+        "category": "Lotus",
+        "thomas_raw": "0:32s",
+        "dani_raw": "0:30s",
+        "diff": "Dani won by 2s",
+        "winner": "dani"
+      },
+      {
+        "category": "Panda",
+        "thomas_raw": "0:38s",
+        "dani_raw": "0:52s",
+        "diff": "Thomas won by 14s",
+        "winner": "thomas"
+      },
+      {
+        "category": "Libra",
+        "thomas_raw": "0:29s",
+        "dani_raw": "1:06min",
+        "diff": "Thomas won by 37s",
+        "winner": "thomas"
+      },
+      {
+        "category": "Sums",
+        "thomas_raw": "1:07m",
+        "dani_raw": "1:36min",
+        "diff": "Thomas won by 29s",
+        "winner": "thomas"
+      },
+      {
+        "category": "Hashi",
+        "thomas_raw": "0:36s",
+        "dani_raw": "0:24s",
+        "diff": "Dani won by 12s",
+        "winner": "dani"
+      }
+    ],
+    "summary": "Thomas 4 - 3 Dani"
+  },
   "2026-12-31": {
     "date": "2026-12-31",
     "created_at": "2026-12-31 03:36:07",
@@ -26495,14 +26630,42 @@
     }
 
     // CALENDAR ARCHIVE LOGIC
+    function populateCalendarSelectors() {
+      const monthSelect = document.getElementById('calMonthSelect');
+      const yearSelect = document.getElementById('calYearSelect');
+      const dateKeys = Object.keys(database).filter(key => /^\d{4}-\d{2}-\d{2}$/.test(key));
+      const years = dateKeys.map(key => parseInt(key.slice(0, 4), 10));
+      const currentYear = calCurrentMonth.getFullYear();
+      const minYear = years.length ? Math.min(...years, currentYear) : currentYear;
+      const maxYear = years.length ? Math.max(...years, currentYear) : currentYear;
+
+      const monthNames = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      monthSelect.innerHTML = monthNames.map((name, index) =>
+        `<option value="${index}">${name}</option>`
+      ).join('');
+
+      yearSelect.innerHTML = '';
+      for (let year = minYear; year <= maxYear; year++) {
+        const option = document.createElement('option');
+        option.value = year;
+        option.textContent = year;
+        yearSelect.appendChild(option);
+      }
+
+      monthSelect.value = calCurrentMonth.getMonth();
+      yearSelect.value = calCurrentMonth.getFullYear();
+    }
+
     function renderCalendar() {
       const calGrid = document.getElementById('calGrid');
-      const calMonthLabel = document.getElementById('calMonthLabel');
       calGrid.innerHTML = '';
 
       const y = calCurrentMonth.getFullYear();
       const m = calCurrentMonth.getMonth();
-      calMonthLabel.textContent = calCurrentMonth.toLocaleString('default', { month: 'long', year: 'numeric' });
+      populateCalendarSelectors();
 
       const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
       dayNames.forEach(d => {
@@ -26650,6 +26813,14 @@
     };
     document.getElementById('nextMonth').onclick = () => {
       calCurrentMonth.setMonth(calCurrentMonth.getMonth() + 1);
+      renderCalendar();
+    };
+    document.getElementById('calMonthSelect').onchange = (event) => {
+      calCurrentMonth.setMonth(parseInt(event.target.value, 10));
+      renderCalendar();
+    };
+    document.getElementById('calYearSelect').onchange = (event) => {
+      calCurrentMonth.setFullYear(parseInt(event.target.value, 10));
       renderCalendar();
     };
 
